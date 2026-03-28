@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Gaming dark theme - always dark */
+    --background: 0.12 0.008 240;
+    --foreground: 0.95 0.01 90;
+    --card: 0.15 0.01 240;
+    --card-foreground: 0.95 0.01 90;
+    --popover: 0.15 0.01 240;
+    --popover-foreground: 0.95 0.01 90;
+    --primary: 0.92 0.22 112;
+    --primary-foreground: 0.12 0.008 240;
+    --secondary: 0.2 0.01 240;
+    --secondary-foreground: 0.95 0.01 90;
+    --muted: 0.2 0.01 240;
+    --muted-foreground: 0.65 0.01 240;
+    --accent: 0.92 0.22 112;
+    --accent-foreground: 0.12 0.008 240;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.78 0.19 112;
+    --input: 0.2 0.01 240;
+    --ring: 0.92 0.22 112;
+    --chart-1: 0.92 0.22 112;
+    --chart-2: 0.65 0.22 25;
+    --chart-3: 0.55 0.18 200;
+    --chart-4: 0.75 0.15 160;
+    --chart-5: 0.8 0.12 280;
+    --sidebar: 0.15 0.01 240;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.92 0.22 112;
+    --sidebar-primary-foreground: 0.12 0.008 240;
+    --sidebar-accent: 0.2 0.01 240;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.78 0.19 112;
+    --sidebar-ring: 0.92 0.22 112;
+  }
+
+  .dark {
+    --background: 0.12 0.008 240;
+    --foreground: 0.95 0.01 90;
+    --card: 0.15 0.01 240;
+    --card-foreground: 0.95 0.01 90;
+    --popover: 0.15 0.01 240;
+    --popover-foreground: 0.95 0.01 90;
+    --primary: 0.92 0.22 112;
+    --primary-foreground: 0.12 0.008 240;
+    --secondary: 0.2 0.01 240;
+    --secondary-foreground: 0.95 0.01 90;
+    --muted: 0.2 0.01 240;
+    --muted-foreground: 0.65 0.01 240;
+    --accent: 0.92 0.22 112;
+    --accent-foreground: 0.12 0.008 240;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.78 0.19 112;
+    --input: 0.2 0.01 240;
+    --ring: 0.92 0.22 112;
+    --sidebar: 0.15 0.01 240;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.92 0.22 112;
+    --sidebar-primary-foreground: 0.12 0.008 240;
+    --sidebar-accent: 0.2 0.01 240;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.78 0.19 112;
+    --sidebar-ring: 0.92 0.22 112;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: #0b0d10;
+    color: #f2f4f6;
+    font-family: "BricolageGrotesque", "Plus Jakarta Sans", system-ui,
+      sans-serif;
+  }
+}
+
+@keyframes neonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(214, 255, 0, 0.3), 0 0 20px rgba(214, 255, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(214, 255, 0, 0.6), 0 0 40px rgba(214, 255, 0, 0.2);
+  }
+}
+
+@keyframes activePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.neon-pulse {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+.active-dot {
+  animation: activePulse 1.5s ease-in-out infinite;
+}
+
+.slide-down {
+  animation: slideDown 0.2s ease-out;
+}
